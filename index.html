@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Love</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #ffb7c5; 
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .heart-bg {
+            position: absolute;
+            color: #ff4d6d;
+            font-size: 20px;
+            animation: float 5s linear infinite;
+            z-index: 0;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+        }
+
+        .card {
+            background: white;
+            width: 90%;
+            max-width: 350px;
+            padding: 40px 30px;
+            border-radius: 40px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            text-align: center;
+            z-index: 10;
+            position: relative;
+        }
+
+        h2 {
+            font-family: 'Dancing Script', cursive;
+            color: #ff4d6d;
+            font-size: 2rem;
+            margin-bottom: 25px;
+        }
+
+        input {
+            width: 100%;
+            padding: 15px;
+            border-radius: 50px;
+            border: 2px solid #ffcad4;
+            margin-bottom: 20px;
+            text-align: center;
+            outline: none;
+            font-size: 1rem;
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            background: #ff4d6d;
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        #message-area {
+            display: none;
+            max-height: 85vh;
+            overflow-y: auto;
+            padding: 30px 20px;
+        }
+
+        .love-text {
+            font-size: 1rem;
+            line-height: 1.8;
+            color: #444;
+            text-align: left;
+            white-space: pre-line;
+        }
+
+    </style>
+</head>
+<body>
+
+    <script>
+        for (let i = 0; i < 15; i++) {
+            let heart = document.createElement('div');
+            heart.className = 'heart-bg';
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = (Math.random() * 3 + 2) + 's';
+            heart.style.delay = Math.random() * 5 + 's';
+            document.body.appendChild(heart);
+        }
+    </script>
+
+    <div class="card" id="lock-screen">
+        <h2>Enter Password 💌</h2>
+        <input type="password" id="passInput" placeholder="••••">
+        <button onclick="checkPass()">Unlock 💞</button>
+    </div>
+
+    <div class="card" id="message-area">
+        <div class="love-text" id="letter-content">
+        </div>
+    </div>
+
+    <script>
+        function checkPass() {
+            const pass = document.getElementById('passInput').value;
+            if (pass.toLowerCase() === 'i love yousef') {
+                document.getElementById('lock-screen').style.display = 'none';
+                document.getElementById('message-area').style.display = 'block';
+                showLetter();
+            } else {
+                alert("Wrong password, try again baby! ❤️");
+            }
+        }
+
+        function showLetter() {
+            let longText = `My Dearest,
+
+            Happy 5 months of us! From the very first day, I knew my life would never be the same. Every laugh we shared, every late-night talk, and every moment with you feels like a beautiful dream.
+
+            You are not just a part of my life; you are my entire universe. Just like the stars in the galaxy, my love for you is infinite and keeps growing every single day.
+
+            I am so grateful to have you by my side. You make me a better person, and your smile is the only thing I need to get through a long day.
+
+            ${Array(70).fill("You are my soulmate.\nI promise to love you forever.\nYou are the best thing that ever happened to me.\nI cherish every single second spent with you.").join('\n')}
+
+            I love you more than words can say.
+            Happy Anniversary! ❤️`;
+
+            document.getElementById('letter-content').innerText = longText;
+        }
+    </script>
+</body>
+</html>
